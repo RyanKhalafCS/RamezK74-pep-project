@@ -1,0 +1,122 @@
+package DAO;
+
+import Model.Message;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import Util.ConnectionUtil;
+
+public class MessageDAO {
+    
+
+
+    /*
+     * 
+     */
+    //Retrives all messages. SHOULD IT BE JUST MESSAGES BY THAT USER THOUGH?
+    public List<Message> getMessages()
+    {
+        Connection connection = ConnectionUtil.getConnection();
+        try
+        {
+            String sql = "SELECT * FROM message";
+            PreparedStatement prepStatement = connection.prepareStatement(sql);
+            ResultSet results = prepStatement.executeQuery();
+            List<Message> messages = new ArrayList<>();
+            while(results.next())
+            {
+                Message msg = new Message(
+                    results.getInt("message_id"),
+                    results.getInt("posted_by"),
+                    results.getString("message_text"),
+                    results.getLong("time_posted_epoch"));
+                    messages.add(msg);
+            }
+            return messages;
+        }
+        catch(SQLException sql)
+        {
+            System.out.println(e.getMessage());
+        }
+        return null;
+    }
+
+    /*
+     * 
+     */
+    public Message getMessageByID(int mID)
+    {
+        Connection connection = ConnectionUtil.getConnection();
+        try
+        {
+            String sql = "SELECT * FROM message WHERE message_id = ?";
+            PreparedStatement prepStatement = connection.prepareStatement(sql);
+            prepStatement.setInt(1, mID);
+            ResultSet results = prepStatement.executeQuery();
+            Message msg = null;
+            if(results.next())
+            {
+                msg = new Message(
+                    results.getInt("message_id"),
+                    results.getInt("posted_by"),
+                    results.getString("message_text"),
+                    results.getLong("time_posted_epoch"));
+            }
+            //ELSE? or fix returns?
+            return msg;//move?
+        }
+        catch(SQLException sql)
+        {
+            System.out.println(e.getMessage());
+        }
+        return null;
+    }
+
+    /*
+     * 
+     */
+    public boolean insertMessage(Message msg){
+        Connection connection = ConnectionUtil.getConnection();
+        try {
+            String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?);";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, msg.getPosted_by());
+            preparedStatement.setString(2, msg.getMessage_text());
+            preparedStatement.setLong(3, msg.getTime_posted_epoch());
+
+            int checkInsert = preparedStatement.executeUpdate();
+            if(checkInsert == 0)
+                throw new SQLException();
+
+            return true;
+        }catch(SQLException e){
+            System.out.println(e.getMessage());
+        }
+        return false;
+    }
+
+    /*
+     * 
+     */
+    public boolean deleteMessage(int mID){
+        Connection connection = ConnectionUtil.getConnection();
+        try {
+            String sql = "DELETE FROM message WHERE message_id = ?";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, mID);
+//FIX BELOW
+            int checkInsert = preparedStatement.executeUpdate();
+            if(checkInsert == 0)
+                throw new SQLException();
+
+            return true;
+        }catch(SQLException e){
+            System.out.println(e.getMessage());
+        }
+        return false;
+    }
+}
