@@ -72,6 +72,37 @@ public class MessageDAO {
     /*
      * 
      */
+    public List<Message> getMessagesByUser(int acctID)
+    {
+        Connection connection = ConnectionUtil.getConnection();
+        try
+        {
+            String sql = "SELECT * FROM message WHERE posted_by = ?";
+            PreparedStatement prepStatement = connection.prepareStatement(sql);
+            prepStatement.setInt(1, acctID);
+            ResultSet results = prepStatement.executeQuery();
+            List<Message> messages = new ArrayList<>();
+            while(results.next())
+            {
+                Message msg = new Message(
+                    results.getInt("message_id"),
+                    results.getInt("posted_by"),
+                    results.getString("message_text"),
+                    results.getLong("time_posted_epoch"));
+                messages.add(msg);
+            }
+            return messages;
+        }
+        catch(SQLException e)
+        {
+            System.out.println(e.getMessage());
+        }
+        return null;
+    }
+
+    /*
+     * 
+     */
     public Message getMessageByID(int msgID)
     {
         Connection connection = ConnectionUtil.getConnection();
@@ -143,36 +174,5 @@ public class MessageDAO {
             System.out.println(e.getMessage());
         }
         return false;
-    }
-
-    /*
-     * 
-     */
-    public List<Message> getMessagesForUser(int userID)
-    {
-        Connection connection = ConnectionUtil.getConnection();
-        try
-        {
-            String sql = "SELECT * FROM message WHERE posted_by = ?";
-            PreparedStatement prepStatement = connection.prepareStatement(sql);
-            prepStatement.setInt(1, userID);
-            ResultSet results = prepStatement.executeQuery();
-            List<Message> messages = new ArrayList<>();
-            while(results.next())
-            {
-                Message msg = new Message(
-                    results.getInt("message_id"),
-                    results.getInt("posted_by"),
-                    results.getString("message_text"),
-                    results.getLong("time_posted_epoch"));
-                messages.add(msg);
-            }
-            return messages;
-        }
-        catch(SQLException e)
-        {
-            System.out.println(e.getMessage());
-        }
-        return null;
     }
 }
