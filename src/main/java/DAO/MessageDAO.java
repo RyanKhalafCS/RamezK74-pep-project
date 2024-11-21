@@ -9,77 +9,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Util.ConnectionUtil;
-
+//FIX RETURNS. FIX COMMENTS
 public class MessageDAO {
     
 
+    
 
     /*
      * 
      */
-    //Retrives all messages. SHOULD IT BE JUST MESSAGES BY THAT USER THOUGH?
-    public List<Message> getMessages()
-    {
-        Connection connection = ConnectionUtil.getConnection();
-        try
-        {
-            String sql = "SELECT * FROM message";
-            PreparedStatement prepStatement = connection.prepareStatement(sql);
-            ResultSet results = prepStatement.executeQuery();
-            List<Message> messages = new ArrayList<>();
-            while(results.next())
-            {
-                Message msg = new Message(
-                    results.getInt("message_id"),
-                    results.getInt("posted_by"),
-                    results.getString("message_text"),
-                    results.getLong("time_posted_epoch"));
-                    messages.add(msg);
-            }
-            return messages;
-        }
-        catch(SQLException sql)
-        {
-            System.out.println(e.getMessage());
-        }
-        return null;
-    }
-
-    /*
-     * 
-     */
-    public Message getMessageByID(int mID)
-    {
-        Connection connection = ConnectionUtil.getConnection();
-        try
-        {
-            String sql = "SELECT * FROM message WHERE message_id = ?";
-            PreparedStatement prepStatement = connection.prepareStatement(sql);
-            prepStatement.setInt(1, mID);
-            ResultSet results = prepStatement.executeQuery();
-            Message msg = null;
-            if(results.next())
-            {
-                msg = new Message(
-                    results.getInt("message_id"),
-                    results.getInt("posted_by"),
-                    results.getString("message_text"),
-                    results.getLong("time_posted_epoch"));
-            }
-            //ELSE? or fix returns?
-            return msg;//move?
-        }
-        catch(SQLException sql)
-        {
-            System.out.println(e.getMessage());
-        }
-        return null;
-    }
-
-    /*
-     * 
-     */
-    public boolean insertMessage(Message msg){
+    public boolean createMessage(Message msg){
         Connection connection = ConnectionUtil.getConnection();
         try {
             String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?);";
@@ -102,12 +41,74 @@ public class MessageDAO {
     /*
      * 
      */
-    public boolean deleteMessage(int mID){
+    //Retrives all messages. SHOULD IT BE JUST MESSAGES BY THAT USER THOUGH?
+    public List<Message> getMessages()
+    {
+        Connection connection = ConnectionUtil.getConnection();
+        try
+        {
+            String sql = "SELECT * FROM message";
+            PreparedStatement prepStatement = connection.prepareStatement(sql);
+            ResultSet results = prepStatement.executeQuery();
+            List<Message> messages = new ArrayList<>();
+            while(results.next())
+            {
+                Message msg = new Message(
+                    results.getInt("message_id"),
+                    results.getInt("posted_by"),
+                    results.getString("message_text"),
+                    results.getLong("time_posted_epoch"));
+                messages.add(msg);
+            }
+            return messages;
+        }
+        catch(SQLException e)
+        {
+            System.out.println(e.getMessage());
+        }
+        return null;
+    }
+
+    /*
+     * 
+     */
+    public Message getMessageByID(int msgID)
+    {
+        Connection connection = ConnectionUtil.getConnection();
+        try
+        {
+            String sql = "SELECT * FROM message WHERE message_id = ?";
+            PreparedStatement prepStatement = connection.prepareStatement(sql);
+            prepStatement.setInt(1, msgID);
+            ResultSet results = prepStatement.executeQuery();
+            Message msg = null;
+            if(results.next())
+            {
+                msg = new Message(
+                    results.getInt("message_id"),
+                    results.getInt("posted_by"),
+                    results.getString("message_text"),
+                    results.getLong("time_posted_epoch"));
+            }
+            //ELSE? or fix returns?
+            return msg;//replace with null and move this return to the if block? Check other implementations.
+        }
+        catch(SQLException e)
+        {
+            System.out.println(e.getMessage());
+        }
+        return null;
+    }
+
+    /*
+     * 
+     */
+    public boolean deleteMessage(int msgID){
         Connection connection = ConnectionUtil.getConnection();
         try {
             String sql = "DELETE FROM message WHERE message_id = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.setInt(1, mID);
+            preparedStatement.setInt(1, msgID);
 //FIX BELOW
             int checkInsert = preparedStatement.executeUpdate();
             if(checkInsert == 0)
@@ -118,5 +119,59 @@ public class MessageDAO {
             System.out.println(e.getMessage());
         }
         return false;
+    }
+
+    /*
+     * 
+     */
+    public boolean updateMessage(int msgID, String text){
+        Connection connection = ConnectionUtil.getConnection();
+        try {
+            String sql = "UPDATE message SET message_text = ? WHERE message_id = ?";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, text);
+            preparedStatement.setInt(2, msgID);
+            int checkInsert = preparedStatement.executeUpdate();
+
+            //FIX BELOW
+            if(checkInsert == 0)
+                throw new SQLException();
+
+            return true;
+        }catch(SQLException e){
+            System.out.println(e.getMessage());
+        }
+        return false;
+    }
+
+    /*
+     * 
+     */
+    public List<Message> getMessagesForUser(int userID)
+    {
+        Connection connection = ConnectionUtil.getConnection();
+        try
+        {
+            String sql = "SELECT * FROM message WHERE posted_by = ?";
+            PreparedStatement prepStatement = connection.prepareStatement(sql);
+            prepStatement.setInt(1, userID);
+            ResultSet results = prepStatement.executeQuery();
+            List<Message> messages = new ArrayList<>();
+            while(results.next())
+            {
+                Message msg = new Message(
+                    results.getInt("message_id"),
+                    results.getInt("posted_by"),
+                    results.getString("message_text"),
+                    results.getLong("time_posted_epoch"));
+                messages.add(msg);
+            }
+            return messages;
+        }
+        catch(SQLException e)
+        {
+            System.out.println(e.getMessage());
+        }
+        return null;
     }
 }

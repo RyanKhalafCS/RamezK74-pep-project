@@ -16,8 +16,8 @@ public class SocialMediaController {
      */
     public Javalin startAPI() {
         Javalin app = Javalin.create();
-        app.get("example-endpoint", this::exampleHandler);
-
+        app.get("localhost:8080/register", this::register);//endpoint in quotes added by me
+        app.get("localhost:8080/login", this::login);
         return app;
     }
 
@@ -25,9 +25,16 @@ public class SocialMediaController {
      * This is an example handler for an example endpoint.
      * @param context The Javalin Context object manages information about both the HTTP request and response.
      */
-    private void exampleHandler(Context context) {
+    private void register(Context context) {
         context.json("sample text");
     }
 
+    /**
+     * This is an example handler for an example endpoint.
+     * @param context The Javalin Context object manages information about both the HTTP request and response.
+     */
+    private void login(Context context) {
+        context.json("sample text");
+    }
 
 }
