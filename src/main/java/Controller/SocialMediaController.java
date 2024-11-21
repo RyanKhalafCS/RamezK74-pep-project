@@ -1,5 +1,12 @@
 package Controller;
 
+import Model.Account;
+import Service.AccountService;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import static org.mockito.ArgumentMatchers.nullable;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 
@@ -9,6 +16,9 @@ import io.javalin.http.Context;
  * refer to prior mini-project labs and lecture materials for guidance on how a controller may be built.
  */
 public class SocialMediaController {
+
+    private AccountService acctService;
+
     /**
      * In order for the test cases to work, you will need to write the endpoints in the startAPI() method, as the test
      * suite must receive a Javalin object from this method.
@@ -16,8 +26,9 @@ public class SocialMediaController {
      */
     public Javalin startAPI() {
         Javalin app = Javalin.create();
-        app.get("localhost:8080/register", this::register);//endpoint in quotes added by me
-        app.get("localhost:8080/login", this::login);
+        app.post("localhost:8080/register", this::register);
+        app.post("localhost:8080/login", this::login);
+        acctService = new AccountService();
         return app;
     }
 
@@ -26,7 +37,26 @@ public class SocialMediaController {
      * @param context The Javalin Context object manages information about both the HTTP request and response.
      */
     private void register(Context context) {
-        context.json("sample text");
+        try
+        {
+            context.json("sample text");
+            ObjectMapper mapper = new ObjectMapper();
+            Account acct = mapper.readValue(context.body(), Account.class);
+            Account newUser = acctService.registerUser(acct);
+            if(newUser != null)
+            {
+                context.json(mapper.writeValueAsString(newUser));
+                context.status(200);
+            }
+            else
+            {
+                context.status(400);
+            }
+        }
+        catch(JsonProcessingException j)
+        {
+            j.getStackTrace();
+        }
     }
 
     /**
