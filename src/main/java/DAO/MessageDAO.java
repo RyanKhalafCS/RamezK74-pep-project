@@ -18,7 +18,7 @@ public class MessageDAO {
     /*
      * 
      */
-    public boolean createMessage(Message msg){
+    public Message createMessage(Message msg){
         Connection connection = ConnectionUtil.getConnection();
         try {
             String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?);";
@@ -31,18 +31,18 @@ public class MessageDAO {
             if(checkInsert == 0)
                 throw new SQLException();
 
-            return true;
+            return msg;
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
-        return false;
+        return null;
     }
 
     /*
      * 
      */
     //Retrives all messages. SHOULD IT BE JUST MESSAGES BY THAT USER THOUGH?
-    public List<Message> getMessages()
+    public List<Message> getAllMessages()
     {
         Connection connection = ConnectionUtil.getConnection();
         try
@@ -103,28 +103,29 @@ public class MessageDAO {
     /*
      * 
      */
-    public boolean deleteMessage(int msgID){
+    public Message deleteMessage(int msgID){
         Connection connection = ConnectionUtil.getConnection();
         try {
             String sql = "DELETE FROM message WHERE message_id = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, msgID);
 //FIX BELOW
+            Message deletedMsg = getMessageByID(msgID);
             int checkInsert = preparedStatement.executeUpdate();
             if(checkInsert == 0)
                 throw new SQLException();
 
-            return true;
+            return deletedMsg;
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
-        return false;
+        return null;
     }
 
     /*
      * 
      */
-    public boolean updateMessage(int msgID, String text){
+    public Message updateMessage(int msgID, String text){
         Connection connection = ConnectionUtil.getConnection();
         try {
             String sql = "UPDATE message SET message_text = ? WHERE message_id = ?";

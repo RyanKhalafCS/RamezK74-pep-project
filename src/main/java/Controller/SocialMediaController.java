@@ -28,6 +28,11 @@ public class SocialMediaController {
         Javalin app = Javalin.create();
         app.post("localhost:8080/register", this::register);
         app.post("localhost:8080/login", this::login);
+        app.post("localhost:8080/messages", this::createMessage);
+        app.get("localhost:8080/messages", this::getAllMessages);
+        app.get("localhost:8080/messages/{message_id}", this::getMessageByID);
+        app.delete("localhost:8080/messages/{message_id}", this::deleteMessage);
+        app.patch("localhost:8080/messages/{message_id}", this::updateMessage);
         acctService = new AccountService();
         return app;
     }
@@ -67,4 +72,23 @@ public class SocialMediaController {
         context.json("sample text");
     }
 
+    private void createMessage(Context context) {
+        context.json("sample text");
+    }
+
+    private void getAllMessages(Context context) {
+        context.json("sample text");
+    }
+
+    private void getMessageByID(Context context) {
+        context.json("sample text");
+    }
+
+    private void deleteMessage(Context context) {
+        context.json("sample text");
+    }
+
+    private void updateMessage(Context context) {
+        context.json("sample text");
+    }
 }
