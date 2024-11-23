@@ -50,26 +50,20 @@ public class SocialMediaController {
      * This is an example handler for an example endpoint.
      * @param context The Javalin Context object manages information about both the HTTP request and response.
      */
-    private void register(Context context) {
+    private void register(Context ctx) {
         try
         {
-            context.json("sample text");
             ObjectMapper mapper = new ObjectMapper();
-            Account acct = mapper.readValue(context.body(), Account.class);
-            Account newUser = acctService.registerUser(acct);
-            if(newUser != null)
-            {
-                context.json(mapper.writeValueAsString(newUser));
-                context.status(200);
-            }
-            else
-            {
-                context.status(400);
-            }
+            Account newUser = acctService.register(mapper.readValue(ctx.body(), Account.class));
+
+            if(newUser == null)
+                throw new Exception();
+            ctx.json(newUser);
         }
-        catch(JsonProcessingException j)
+        catch(Exception e)//(JsonProcessingException j)
         {
-            j.getStackTrace();
+            ctx.status(400);
+            ctx.result("");
         }
     }
 
@@ -79,7 +73,7 @@ public class SocialMediaController {
      */
     private void login(Context ctx) {
         try {
-            
+            ctx.result("");
         } catch (Exception e) {
             ctx.status(401);
         }
@@ -91,9 +85,11 @@ public class SocialMediaController {
     private void createMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
-            Message msg = msgService.createMessage(mapper.readValue(ctx.body(), null))
+            Message msg = msgService.createMessage(mapper.readValue(ctx.body(), Message.class));
+            ctx.json(msg);
         } catch (Exception e) {
-            // TODO: handle exception
+            ctx.status(400);
+            ctx.result("");
         }
     }
 
@@ -117,7 +113,6 @@ public class SocialMediaController {
         }
         catch(Exception e)
         {
-            ctx.status(400);
             ctx.result("");
         }
     }
@@ -129,9 +124,8 @@ public class SocialMediaController {
         try {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.getMessageByID(mapper.readValue(ctx.body(), Integer.class));
-            ctx.json(msg);//need new?
+            ctx.json(msg);
         } catch (Exception e) {
-            ctx.status(400);
             ctx.result("");
         }
     }
@@ -149,18 +143,17 @@ public class SocialMediaController {
                 ctx.result("");
 
         } catch (Exception e) {
-            ctx.status(400);
             ctx.result("");
         }
     }
 
     /*
-     * 
+     * FIX: update should also update the message.time_posted_epoch, posted_by account too maybe.
      */
     private void updateMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
-            Message msg = msgService.updateMessage(mapper.readValue(ctx.body(), Integer.class), mapper.readValue(ctx.body(), String.class));//TOO LONG
+            Message msg = msgService.updateMessage(mapper.readValue(ctx.body(), Integer.class), mapper.readValue(ctx.body(), String.class));//TOO LONG/WRONG?
             if(msg != null)
                 ctx.json(msg);
             else

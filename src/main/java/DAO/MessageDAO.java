@@ -31,7 +31,12 @@ public class MessageDAO {
             if(checkInsert == 0)
                 throw new SQLException();
 
-            return msg;
+            ResultSet pkeyResultSet = preparedStatement.getGeneratedKeys();
+            if(pkeyResultSet.next()){
+                int generatedMsgID = (int) pkeyResultSet.getInt(1);
+                return new Message(generatedMsgID, msg.getPosted_by(), msg.getMessage_text(), msg.getTime_posted_epoch());
+            }
+            throw new SQLException();
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }

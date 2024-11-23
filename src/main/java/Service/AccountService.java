@@ -17,16 +17,21 @@ public class AccountService {
     /*
      * 
      */
-    public AccountService(AccountDAO acctDAO)
+    public Account register(Account acct)
     {
-        this.acctDAO = acctDAO;
+        boolean acctExists = (acctDAO.login(acct.getUsername(), acct.getPassword()) != null)? true : false;
+        if(acctExists)
+            return null;
+        if(acct.getUsername().length() == 0 || acct.getPassword().length() < 4)
+            return null;
+        return acctDAO.register(acct.getUsername(), acct.getPassword());
     }
 
     /*
      * 
      */
-    public Account registerUser(Account acct)//fix return/parameters
+    public Account login(Account acct)
     {
-        return acct;
+        return acctDAO.login(acct.getUsername(), acct.getPassword());
     }
 }

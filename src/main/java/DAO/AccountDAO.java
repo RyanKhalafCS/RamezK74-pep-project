@@ -1,5 +1,6 @@
 package DAO;
 
+import Model.Account;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,48 +14,47 @@ public class AccountDAO {
     /*
      * does server do this after we send info to endpoint?
      */
-    public boolean register(String user, String password)
+    public Account register(String username, String password)
     {
         Connection connection = ConnectionUtil.getConnection();
         try {
             String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?);";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.setString(1, user);
+            preparedStatement.setString(1, username);
             preparedStatement.setString(2, password);
 
             int checkInsert = preparedStatement.executeUpdate();
             if(checkInsert == 0)
                 throw new SQLException();
-
-            return true;
+            
+            return login(username, password);
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
-        return false;
+        return null;
     }
 
     /*
      * does server do this after we send info to endpoint?
      */
-    public boolean login(String username, String password)
+    public Account login(String username, String password)
     {
         Connection connection = ConnectionUtil.getConnection();
         try {
-            String sql = "SELECT username, password FROM account WHERE username = ? AND password = ?;";
+            String sql = "SELECT account_id FROM account WHERE username = ? AND password = ?;";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, password);
             ResultSet rs = preparedStatement.executeQuery();
 
             if(!rs.next())
-                return false;
-                //throw new InvalidUserInputException("Entered information is incorrect for login, please try again");
+                throw new SQLException();//throw new InvalidUserInputException("Entered information is incorrect for login, please try again");
 
-            return true;
+            return new Account(rs.getInt("account_id"), username, password);
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
-        return false;
+        return null;
     }
 
 
