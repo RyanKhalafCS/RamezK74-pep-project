@@ -12,7 +12,7 @@ public class AccountDAO {
 
 
     /*
-     * does server do this after we send info to endpoint?
+     *
      */
     public Account register(String username, String password)
     {
@@ -35,7 +35,7 @@ public class AccountDAO {
     }
 
     /*
-     * does server do this after we send info to endpoint?
+     *
      */
     public Account login(String username, String password)
     {
