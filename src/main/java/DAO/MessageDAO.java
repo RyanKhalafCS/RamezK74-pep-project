@@ -141,12 +141,11 @@ public class MessageDAO {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, msgID);
 //FIX BELOW
-            Message deletedMsg = getMessageByID(msgID);
             int checkInsert = preparedStatement.executeUpdate();
             if(checkInsert == 0)
                 throw new SQLException();
 
-            return deletedMsg;
+            return getMessageByID(msgID);
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
@@ -169,10 +168,10 @@ public class MessageDAO {
             if(checkInsert == 0)
                 throw new SQLException();
 
-            return true;
+            return getMessageByID(msgID);
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
-        return false;
+        return null;
     }
 }

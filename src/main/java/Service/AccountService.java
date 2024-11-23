@@ -27,7 +27,6 @@ public class AccountService {
      */
     public Account registerUser(Account acct)//fix return/parameters
     {
-
         return acct;
     }
 }

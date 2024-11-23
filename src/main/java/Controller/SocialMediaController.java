@@ -1,10 +1,16 @@
 package Controller;
 
 import Model.Account;
+import Model.Message;
 import Service.AccountService;
+import Service.MessageService;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import static org.mockito.ArgumentMatchers.nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.javalin.Javalin;
@@ -18,6 +24,7 @@ import io.javalin.http.Context;
 public class SocialMediaController {
 
     private AccountService acctService;
+    private MessageService msgService;
 
     /**
      * In order for the test cases to work, you will need to write the endpoints in the startAPI() method, as the test
@@ -35,6 +42,7 @@ public class SocialMediaController {
         app.delete("localhost:8080/messages/{message_id}", this::deleteMessage);
         app.patch("localhost:8080/messages/{message_id}", this::updateMessage);
         acctService = new AccountService();
+        msgService = new MessageService();
         return app;
     }
 
@@ -84,14 +92,21 @@ public class SocialMediaController {
      * 
      */
     private void getAllMessages(Context context) {
-        context.json("sample text");
+        List<Message> messages = new ArrayList<>();
+        while(context.)
+        context.result(msgService.getAllMessages());
     }
 
     /*
      * 
      */
     private void getMessagesByUser(Context context) {
-        context.json("sample text");
+        ObjectMapper om = new ObjectMapper();
+        app.get("/getMessageByUser", context -> {
+            String jsonString = context.body();
+            Message msg = om.readBalue(jsonString, Message.class);
+            context.json(msg);
+        });
     }
 
     /*
