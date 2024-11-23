@@ -36,7 +36,7 @@ public class MessageDAO {
                 int generatedMsgID = (int) pkeyResultSet.getInt(1);
                 return new Message(generatedMsgID, msg.getPosted_by(), msg.getMessage_text(), msg.getTime_posted_epoch());
             }
-            throw new SQLException();
+            throw new SQLException();//FIX
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
@@ -126,7 +126,6 @@ public class MessageDAO {
                     results.getString("message_text"),
                     results.getLong("time_posted_epoch"));
             }
-            //ELSE? or fix returns?
             return msg;//replace with null and move this return to the if block? Check other implementations.
         }
         catch(SQLException e)

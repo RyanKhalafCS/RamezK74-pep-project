@@ -26,8 +26,14 @@ public class AccountDAO {
             int checkInsert = preparedStatement.executeUpdate();
             if(checkInsert == 0)
                 throw new SQLException();
-            
-            return login(username, password);
+
+            ResultSet pkeyResultSet = preparedStatement.getGeneratedKeys();
+            if(pkeyResultSet.next()){
+                int generatedAcctID = (int) pkeyResultSet.getInt(1);
+                return new Account(generatedAcctID, username, password);
+            }
+
+            //return login(username, password);//INSTEAD OF LOGIN, USE RESULTSET GET GENERATED KEY.
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
