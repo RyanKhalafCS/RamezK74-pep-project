@@ -77,56 +77,90 @@ public class SocialMediaController {
      * This is an example handler for an example endpoint.
      * @param context The Javalin Context object manages information about both the HTTP request and response.
      */
-    private void login(Context context) {
-        context.json("sample text");
+    private void login(Context ctx) {
     }
 
     /*
      * 
      */
-    private void createMessage(Context context) {
-        context.json("sample text");
+    private void createMessage(Context ctx) {
     }
 
     /*
      * 
      */
-    private void getAllMessages(Context context) {
-        List<Message> messages = new ArrayList<>();
-        while(context.)
-        context.result(msgService.getAllMessages());
+    private void getAllMessages(Context ctx) {
+            List<Message> messages = msgService.getAllMessages();
+            ctx.json(messages);
     }
 
     /*
      * 
      */
-    private void getMessagesByUser(Context context) {
-        ObjectMapper om = new ObjectMapper();
-        app.get("/getMessageByUser", context -> {
-            String jsonString = context.body();
-            Message msg = om.readBalue(jsonString, Message.class);
-            context.json(msg);
-        });
+    private void getMessagesByUser(Context ctx) {
+        try
+        {
+            ObjectMapper om = new ObjectMapper();
+            List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.body(), Integer.class));
+            ctx.json(messages);
+        }
+        catch(Exception e)
+        {
+            ctx.status(400);
+            ctx.result("");
+        }
     }
 
     /*
      * 
      */
-    private void getMessageByID(Context context) {
-        context.json("sample text");
+    private void getMessageByID(Context ctx) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            Message msg = msgService.getMessageByID(mapper.readValue(ctx.body(), Integer.class));
+            ctx.json(msg);//need new?
+        } catch (Exception e) {
+            ctx.status(400);
+            ctx.result("");
+        }
     }
 
     /*
      * 
      */
-    private void deleteMessage(Context context) {
-        context.json("sample text");
+    private void deleteMessage(Context ctx) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            Message msg = msgService.deleteMessage(mapper.readValue(ctx.body(), Integer.class));
+            if(msg != null)
+                ctx.json(msg);
+            else
+                ctx.result("");
+
+        } catch (Exception e) {
+            ctx.status(400);
+            ctx.result("");
+        }
     }
 
     /*
      * 
      */
-    private void updateMessage(Context context) {
-        context.json("sample text");
+    private void updateMessage(Context ctx) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            Message msg = msgService.updateMessage(mapper.readValue(ctx.body(), Integer.class), mapper.readValue(ctx.body(), String.class));
+            if(msg != null)
+                ctx.json(msg);
+            else
+            {
+                ctx.status(400);
+                ctx.result("");
+            }
+
+        } catch (Exception e) {
+            ctx.status(400);
+            ctx.result("");
+        }
     }
 }

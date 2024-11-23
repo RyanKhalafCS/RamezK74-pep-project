@@ -52,6 +52,8 @@ public class MessageService {
      */
     public Message deleteMessage(int msgID)
     {
+        if(msgDAO.getMessageByID(msgID) == null)
+            return null;
         return msgDAO.deleteMessage(msgID);
     }
 
@@ -60,6 +62,8 @@ public class MessageService {
      */
     public Message updateMessage(int msgID, String msgTxt)
     {
+        if(msgTxt.length() > 255 || msgTxt.length() < 1 || msgDAO.getMessageByID(msgID) == null)
+            return null;
         return msgDAO.updateMessage(msgID, msgTxt);
     }
 }
