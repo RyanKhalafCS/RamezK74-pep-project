@@ -20,6 +20,8 @@ public class MessageService {
      */
     public Message createMessage(Message msg)
     {
+        if(msg.getMessage_text().length() == 0 || msg.getMessage_text().length() > 255)
+            return null;
         return msgDAO.createMessage(msg);
     }
 
@@ -62,7 +64,7 @@ public class MessageService {
      */
     public Message updateMessage(int msgID, String msgTxt)
     {
-        if(msgTxt.length() > 255 || msgTxt.length() < 1 || msgDAO.getMessageByID(msgID) == null)
+        if(msgTxt.length() == 0 || msgTxt.length() > 255 || msgDAO.getMessageByID(msgID) == null)
             return null;
         return msgDAO.updateMessage(msgID, msgTxt);
     }

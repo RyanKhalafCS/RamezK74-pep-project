@@ -78,12 +78,23 @@ public class SocialMediaController {
      * @param context The Javalin Context object manages information about both the HTTP request and response.
      */
     private void login(Context ctx) {
+        try {
+            
+        } catch (Exception e) {
+            ctx.status(401);
+        }
     }
 
     /*
      * 
      */
     private void createMessage(Context ctx) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            Message msg = msgService.createMessage(mapper.readValue(ctx.body(), null))
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
     }
 
     /*
@@ -149,7 +160,7 @@ public class SocialMediaController {
     private void updateMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
-            Message msg = msgService.updateMessage(mapper.readValue(ctx.body(), Integer.class), mapper.readValue(ctx.body(), String.class));
+            Message msg = msgService.updateMessage(mapper.readValue(ctx.body(), Integer.class), mapper.readValue(ctx.body(), String.class));//TOO LONG
             if(msg != null)
                 ctx.json(msg);
             else

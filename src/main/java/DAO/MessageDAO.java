@@ -166,7 +166,7 @@ public class MessageDAO {
 
             //FIX BELOW
             if(checkInsert == 0)
-                throw new SQLException();
+                throw new SQLException();//resource persistence error?
 
             return getMessageByID(msgID);
         }catch(SQLException e){
