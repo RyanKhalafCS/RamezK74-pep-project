@@ -19,8 +19,9 @@ public class MessageDAO {
      * 
      */
     public Message createMessage(Message msg){
-        Connection connection = ConnectionUtil.getConnection();
-        try {
+        try
+        {
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?);";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, msg.getPosted_by());
@@ -49,9 +50,9 @@ public class MessageDAO {
     //Retrives all messages. SHOULD IT BE JUST MESSAGES BY THAT USER THOUGH?
     public List<Message> getAllMessages()
     {
-        Connection connection = ConnectionUtil.getConnection();
         try
         {
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "SELECT * FROM message";
             PreparedStatement prepStatement = connection.prepareStatement(sql);
             ResultSet results = prepStatement.executeQuery();
@@ -79,9 +80,9 @@ public class MessageDAO {
      */
     public List<Message> getMessagesByUser(int acctID)
     {
-        Connection connection = ConnectionUtil.getConnection();
         try
         {
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "SELECT * FROM message WHERE posted_by = ?";
             PreparedStatement prepStatement = connection.prepareStatement(sql);
             prepStatement.setInt(1, acctID);
@@ -110,9 +111,9 @@ public class MessageDAO {
      */
     public Message getMessageByID(int msgID)
     {
-        Connection connection = ConnectionUtil.getConnection();
         try
         {
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "SELECT * FROM message WHERE message_id = ?";
             PreparedStatement prepStatement = connection.prepareStatement(sql);
             prepStatement.setInt(1, msgID);
@@ -139,8 +140,9 @@ public class MessageDAO {
      * 
      */
     public Message deleteMessage(int msgID){
-        Connection connection = ConnectionUtil.getConnection();
-        try {
+        try
+        {
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "DELETE FROM message WHERE message_id = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, msgID);
@@ -160,8 +162,9 @@ public class MessageDAO {
      * 
      */
     public Message updateMessage(int msgID, String text){
-        Connection connection = ConnectionUtil.getConnection();
-        try {
+        try
+        {
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "UPDATE message SET message_text = ? WHERE message_id = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, text);

@@ -15,6 +15,7 @@ import java.util.List;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.javalin.Javalin;
 import io.javalin.http.Context;
+import io.javalin.http.Handler;
 
 /**
  * TODO: You will need to write your own endpoints and handlers for your controller. The endpoints you will need can be
@@ -23,8 +24,8 @@ import io.javalin.http.Context;
  */
 public class SocialMediaController {
 
-    private AccountService acctService;
-    private MessageService msgService;
+    private static AccountService acctService;
+    private static MessageService msgService;
 
     /**
      * In order for the test cases to work, you will need to write the endpoints in the startAPI() method, as the test
@@ -33,16 +34,19 @@ public class SocialMediaController {
      */
     public Javalin startAPI() {
         Javalin app = Javalin.create();
-        app.post("localhost:8080/register", this::register);
-        app.post("localhost:8080/login", this::login);
-        app.post("localhost:8080/messages", this::createMessage);
-        app.get("localhost:8080/messages", this::getAllMessages);
-        app.get("localhost:8080/accounts/{account_id}/messages", this::getMessagesByUser);
-        app.get("localhost:8080/messages/{message_id}", this::getMessageByID);
-        app.delete("localhost:8080/messages/{message_id}", this::deleteMessage);
-        app.patch("localhost:8080/messages/{message_id}", this::updateMessage);
-        acctService = new AccountService();
-        msgService = new MessageService();
+        //app.post("localhost:8080/register", SocialMediaController.register);
+        app.post("/register", this::register);
+        app.post("/login", this::login);
+        app.post("/messages", this::createMessage);
+        app.get("/messages", this::getAllMessages);
+        app.get("/accounts/{account_id}/messages", this::getMessagesByUser);
+        app.get("/messages/{message_id}", this::getMessageByID);
+        app.delete("/messages/{message_id}", this::deleteMessage);
+        app.patch("/messages/{message_id}", this::updateMessage);
+        if(acctService == null)
+            acctService = new AccountService();
+        if(msgService == null)
+            msgService = new MessageService();
         return app;
     }
 
@@ -50,9 +54,10 @@ public class SocialMediaController {
      * This is an example handler for an example endpoint.
      * @param context The Javalin Context object manages information about both the HTTP request and response.
      */
-    private void register(Context ctx) {
+    public void register(Context ctx) {
         try
         {
+            System.out.println("ENDPOINT REGISTER CALL...");
             ObjectMapper mapper = new ObjectMapper();
             Account newUser = acctService.register(mapper.readValue(ctx.body(), Account.class));
 
@@ -71,7 +76,7 @@ public class SocialMediaController {
      * This is an example handler for an example endpoint.
      * @param context The Javalin Context object manages information about both the HTTP request and response.
      */
-    private void login(Context ctx) {
+    public void login(Context ctx) {
         try {
             ctx.result("");
         } catch (Exception e) {
@@ -82,7 +87,7 @@ public class SocialMediaController {
     /*
      * 
      */
-    private void createMessage(Context ctx) {
+    public void createMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.createMessage(mapper.readValue(ctx.body(), Message.class));
@@ -96,7 +101,7 @@ public class SocialMediaController {
     /*
      * 
      */
-    private void getAllMessages(Context ctx) {
+    public void getAllMessages(Context ctx) {
             List<Message> messages = msgService.getAllMessages();
             ctx.json(messages);
     }
@@ -104,7 +109,7 @@ public class SocialMediaController {
     /*
      * 
      */
-    private void getMessagesByUser(Context ctx) {
+    public void getMessagesByUser(Context ctx) {
         try
         {
             ObjectMapper om = new ObjectMapper();
@@ -120,7 +125,7 @@ public class SocialMediaController {
     /*
      * 
      */
-    private void getMessageByID(Context ctx) {
+    public void getMessageByID(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.getMessageByID(mapper.readValue(ctx.body(), Integer.class));
@@ -133,7 +138,7 @@ public class SocialMediaController {
     /*
      * 
      */
-    private void deleteMessage(Context ctx) {
+    public void deleteMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.deleteMessage(mapper.readValue(ctx.body(), Integer.class));
@@ -150,7 +155,7 @@ public class SocialMediaController {
     /*
      * FIX: update should also update the message.time_posted_epoch, posted_by account too maybe.
      */
-    private void updateMessage(Context ctx) {
+    public void updateMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.updateMessage(mapper.readValue(ctx.body(), Integer.class), mapper.readValue(ctx.body(), String.class));//TOO LONG/WRONG?

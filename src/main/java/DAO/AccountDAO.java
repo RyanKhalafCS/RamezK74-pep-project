@@ -16,8 +16,10 @@ public class AccountDAO {
      */
     public Account register(String username, String password)
     {
-        Connection connection = ConnectionUtil.getConnection();
-        try {
+        try
+        {
+            System.out.println("REGISTERING USER...");
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?);";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, username);
@@ -45,8 +47,8 @@ public class AccountDAO {
      */
     public Account login(String username, String password)
     {
-        Connection connection = ConnectionUtil.getConnection();
         try {
+            Connection connection = ConnectionUtil.getConnection();
             String sql = "SELECT account_id FROM account WHERE username = ? AND password = ?;";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, username);
