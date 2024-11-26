@@ -52,7 +52,7 @@ public class SocialMediaController {
 
     /**
      * This is an example handler for an example endpoint.
-     * @param context The Javalin Context object manages information about both the HTTP request and response.
+     * @param ctx The Javalin Context object manages information about both the HTTP request and response.
      */
     public void register(Context ctx) {
         try

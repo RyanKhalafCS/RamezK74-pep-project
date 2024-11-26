@@ -1,12 +1,12 @@
 package DAO.AccountDao;
 
-import Model.Account;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import Model.Account;
 import Util.ConnectionUtil;
 
 public class AccountDAO implements AccountDAOInterface
@@ -14,7 +14,10 @@ public class AccountDAO implements AccountDAOInterface
 
 
     /*
-     *
+     * Creates a new entry into the account table.
+     * @param username
+     * @param password
+     * @return The account information for the account that was created.
      */
     @Override
     public Account register(String username, String password)
@@ -43,7 +46,10 @@ public class AccountDAO implements AccountDAOInterface
     }
 
     /*
-     *
+     * Queries the account table for the given account information.
+     * @param username
+     * @param password
+     * @return The account information for the account that was logged into.
      */
     @Override
     public Account login(String username, String password)

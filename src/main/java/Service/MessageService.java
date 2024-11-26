@@ -1,8 +1,8 @@
 package Service;
 
-import Model.Message;
 import java.util.List;
 import DAO.MessageDAO.*;
+import Model.Message;
 
 public class MessageService {
     

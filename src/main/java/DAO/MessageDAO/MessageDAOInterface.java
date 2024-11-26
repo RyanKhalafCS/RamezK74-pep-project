@@ -1,5 +1,6 @@
 package DAO.MessageDAO;
 import java.util.List;
+
 import Model.Message;
 
 public interface MessageDAOInterface {

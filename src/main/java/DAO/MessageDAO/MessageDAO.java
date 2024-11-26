@@ -1,6 +1,5 @@
 package DAO.MessageDAO;
 
-import Model.Message;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -9,6 +8,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import Model.Message;
 import Util.ConnectionUtil;
 //FIX RETURNS. FIX COMMENTS
 public class MessageDAO implements MessageDAOInterface
