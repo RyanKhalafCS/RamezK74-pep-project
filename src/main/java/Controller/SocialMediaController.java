@@ -76,8 +76,11 @@ public class SocialMediaController {
      */
     public void login(Context ctx) {
         try {
-            ctx.result("");
+            ObjectMapper mapper = new ObjectMapper();
+            Account acct = acctService.login(mapper.readValue(ctx.body(), Account.class));
+            ctx.json(acct);
         } catch (Exception e) {
+            ctx.result("");
             ctx.status(401);
         }
     }

@@ -1,4 +1,4 @@
-package DAO;
+package DAO.AccountDao;
 
 import Model.Account;
 import java.sql.Connection;
@@ -9,12 +9,14 @@ import java.sql.Statement;
 
 import Util.ConnectionUtil;
 
-public class AccountDAO {
+public class AccountDAO implements AccountDAOInterface
+{
 
 
     /*
      *
      */
+    @Override
     public Account register(String username, String password)
     {
         try
@@ -43,6 +45,7 @@ public class AccountDAO {
     /*
      *
      */
+    @Override
     public Account login(String username, String password)
     {
         try {

@@ -1,10 +1,10 @@
 package Service;
 
 import Model.Account;
-import DAO.AccountDAO;
+import DAO.AccountDao.*;
 
 public class AccountService {
-    private AccountDAO acctDAO;
+    private AccountDAOInterface acctDAO;
 
     /*
      * 

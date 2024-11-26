@@ -1,4 +1,4 @@
-package DAO;
+package DAO.MessageDAO;
 
 import Model.Message;
 import java.sql.Connection;
@@ -11,14 +11,12 @@ import java.util.List;
 
 import Util.ConnectionUtil;
 //FIX RETURNS. FIX COMMENTS
-public class MessageDAO {
-    
-
-    
-
+public class MessageDAO implements MessageDAOInterface
+{
     /*
      * 
      */
+    @Override
     public Message createMessage(Message msg){
         try
         {
@@ -49,6 +47,7 @@ public class MessageDAO {
      * 
      */
     //Retrives all messages. SHOULD IT BE JUST MESSAGES BY THAT USER THOUGH?
+    @Override
     public List<Message> getAllMessages()
     {
         try
@@ -79,6 +78,7 @@ public class MessageDAO {
     /*
      * 
      */
+    @Override
     public List<Message> getMessagesByUser(int acctID)
     {
         try
@@ -110,6 +110,7 @@ public class MessageDAO {
     /*
      * 
      */
+    @Override
     public Message getMessageByID(int msgID)
     {
         try
@@ -140,6 +141,7 @@ public class MessageDAO {
     /*
      * 
      */
+    @Override
     public Message deleteMessage(int msgID){
         try
         {
@@ -163,6 +165,7 @@ public class MessageDAO {
     /*
      * 
      */
+    @Override
     public Message updateMessage(int msgID, String text){
         try
         {
@@ -177,7 +180,7 @@ public class MessageDAO {
             if(checkInsert == 0)
                 throw new SQLException();//resource persistence error?
 
-            return getMessageByID(msgID);
+            return getMessageByID(msgID);//better way?
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
