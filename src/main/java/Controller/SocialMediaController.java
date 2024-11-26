@@ -126,7 +126,7 @@ public class SocialMediaController {
     public void getMessageByID(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
-            Message msg = msgService.getMessageByID(mapper.readValue(ctx.body(), Integer.class));
+            Message msg = msgService.getMessageByID(mapper.readValue(ctx.pathParam("message_id"), Integer.class));
             ctx.json(msg);
         } catch (Exception e) {
             ctx.result("");
@@ -139,7 +139,8 @@ public class SocialMediaController {
     public void deleteMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
-            Message msg = msgService.deleteMessage(mapper.readValue(ctx.body(), Integer.class));
+            Message msg = msgService.deleteMessage(
+                mapper.readValue(ctx.pathParam("message_id"), Integer.class));
             /*
             if(msg != null)
                 ctx.json(msg);
@@ -159,15 +160,11 @@ public class SocialMediaController {
     public void updateMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
-            Message msg = msgService.updateMessage(mapper.readValue(ctx.body(), Integer.class), mapper.readValue(ctx.body(), String.class));//TOO LONG/WRONG?
-            if(msg != null)
-                ctx.json(msg);
-            else
-            {
-                ctx.status(400);
-                ctx.result("");
-            }
+            Message msg = msgService.updateMessage(
+                mapper.readValue(ctx.pathParam("message_id"), Integer.class), 
+                ctx.body());
 
+            ctx.json(msg);
         } catch (Exception e) {
             ctx.status(400);
             ctx.result("");
