@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 import Util.ConnectionUtil;
 
@@ -18,10 +19,9 @@ public class AccountDAO {
     {
         try
         {
-            System.out.println("REGISTERING USER...");
             Connection connection = ConnectionUtil.getConnection();
-            String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?);";
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            String sql = "INSERT INTO account (username, password) VALUES (?, ?)";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, password);
 
@@ -34,8 +34,6 @@ public class AccountDAO {
                 int generatedAcctID = (int) pkeyResultSet.getInt(1);
                 return new Account(generatedAcctID, username, password);
             }
-
-            //return login(username, password);//INSTEAD OF LOGIN, USE RESULTSET GET GENERATED KEY.
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }

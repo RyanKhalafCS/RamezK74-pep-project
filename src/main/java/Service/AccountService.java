@@ -19,7 +19,6 @@ public class AccountService {
      */
     public Account register(Account acct)
     {
-        System.out.println("ACCUNT SERVICE REGISTER CALL...");
         boolean acctExists = (acctDAO.login(acct.getUsername(), acct.getPassword()) != null)? true : false;
         if(acctExists)
             return null;

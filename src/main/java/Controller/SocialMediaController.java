@@ -57,12 +57,10 @@ public class SocialMediaController {
     public void register(Context ctx) {
         try
         {
-            System.out.println("ENDPOINT REGISTER CALL...");
             ObjectMapper mapper = new ObjectMapper();
             Account newUser = acctService.register(mapper.readValue(ctx.body(), Account.class));
-
-            if(newUser == null)
-                throw new Exception();
+            /*if(newUser == null)
+                throw new Exception(); */
             ctx.json(newUser);
         }
         catch(Exception e)//(JsonProcessingException j)
@@ -113,7 +111,7 @@ public class SocialMediaController {
         try
         {
             ObjectMapper om = new ObjectMapper();
-            List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.body(), Integer.class));
+            List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.body(), Integer.class));//ctx does not contain expected type Integer
             ctx.json(messages);
         }
         catch(Exception e)
@@ -142,10 +140,13 @@ public class SocialMediaController {
         try {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.deleteMessage(mapper.readValue(ctx.body(), Integer.class));
+            /*
             if(msg != null)
                 ctx.json(msg);
             else
                 ctx.result("");
+             */
+            ctx.json(msg);
 
         } catch (Exception e) {
             ctx.result("");
