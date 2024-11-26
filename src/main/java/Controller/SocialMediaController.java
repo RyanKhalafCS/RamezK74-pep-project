@@ -111,7 +111,7 @@ public class SocialMediaController {
         try
         {
             ObjectMapper om = new ObjectMapper();
-            List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.body(), Integer.class));//ctx does not contain expected type Integer
+            List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.pathParam("account_id"), Integer.class));//ctx does not contain expected type Integer
             ctx.json(messages);
         }
         catch(Exception e)
