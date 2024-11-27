@@ -44,9 +44,9 @@ public class MessageDAO implements MessageDAOInterface
     }
 
     /*
-     * 
+     * Retrieves all entries from the "message" table.
+     * If successful, returns the new message. If unsuccessful, returns null.
      */
-    //Retrives all messages. SHOULD IT BE JUST MESSAGES BY THAT USER THOUGH?
     @Override
     public List<Message> getAllMessages()
     {
@@ -76,7 +76,9 @@ public class MessageDAO implements MessageDAOInterface
     }
 
     /*
-     * 
+     * Retrieves the messages of the user indicated by the acct_id. The messages are stored in a List.
+     * If successful, returns the new messages. If unsuccessful, returns null.
+     * @param acctID An int indicating which user's messages to retrieve.
      */
     @Override
     public List<Message> getMessagesByUser(int acctID)
@@ -108,7 +110,9 @@ public class MessageDAO implements MessageDAOInterface
     }
 
     /*
-     * 
+     * Retrieves the message indicated by the msgID from the "message" table.
+     * If successful, returns the message. If unsuccessful, returns null.
+     * @param msgID An int indicating which message to retrieve.
      */
     @Override
     public Message getMessageByID(int msgID)
@@ -139,7 +143,9 @@ public class MessageDAO implements MessageDAOInterface
     }
 
     /*
-     * 
+     * Deletes the message indicated by the msgID from the "message" table. If successful, returns the deleted 
+     * message. If unsuccessful, returns null.
+     * @param msgID An int indicating which message to delete.
      */
     @Override
     public Message deleteMessage(int msgID){
@@ -163,7 +169,10 @@ public class MessageDAO implements MessageDAOInterface
     }
 
     /*
-     * 
+     * Updates the message indicated by the msgID with the given text value, replacing the old message_text value.
+     * If successful, returns the new message. If unsuccessful, returns null.
+     * @param msgID An int indicating which message to update.
+     * @param text  A String containing the new text to replace the message_text value of the given message.
      */
     @Override
     public Message updateMessage(int msgID, String text){

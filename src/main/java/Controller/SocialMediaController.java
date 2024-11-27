@@ -51,10 +51,10 @@ public class SocialMediaController {
     }
 
     /**
-     * Calls the acctService.register method to register a user account in the account database, 
-     * given account information that is read from a Context object. If successful, responds to 
-     * the user's request with a json String containing the account information with a status of 200. 
-     * If unsuccessful, responds with an empty String and a response of 400.
+     * User account information is parsed from the Context object. Calls the acctService.register() 
+     * method to register a user account in the account database. If successful, responds to the user's 
+     * request with a json String containing the account information with a status of 200. If unsuccessful, 
+     * responds with an empty String and a status of 400.
      * @param ctx The Javalin Context object should contain the user's account information.
      */
     public void register(Context ctx) {
@@ -62,8 +62,6 @@ public class SocialMediaController {
         {
             ObjectMapper mapper = new ObjectMapper();
             Account newUser = acctService.register(mapper.readValue(ctx.body(), Account.class));
-            /*if(newUser == null)
-                throw new Exception(); */
             ctx.json(newUser);
         }
         catch(Exception e)//(JsonProcessingException j)
@@ -74,10 +72,11 @@ public class SocialMediaController {
     }
 
     /*
-     * Queries the account table for the given account information.
-     * @param ctx The Javalin Context object will be used to supply the account username and password.
-     * 
-     * @return The account information for the account that was logged into.
+     * User account information is parsed from the Context object. AcctService.login() method is called to check if 
+     * a user with the given username and password exists in the database. If successful, responds to the user's 
+     * request with a json String containing the account information with a status of 200. If unsuccessful, responds 
+     * with an empty String and a status of 401.
+     * @param ctx The Javalin Context object should contain the user's account information.
      */
     public void login(Context ctx) {
         try {
@@ -85,16 +84,16 @@ public class SocialMediaController {
             Account acct = acctService.login(mapper.readValue(ctx.body(), Account.class));
             ctx.json(acct);
         } catch (Exception e) {
-            ctx.result("");
             ctx.status(401);
+            ctx.result("");
         }
     }
 
     /*
-     * Queries the account table for the given account information.
-     * @param username
-     * @param password
-     * @return The account information for the account that was logged into.
+     * Message information is parsed from the Context object. Calls the msgService.createMessage() method to insert 
+     * a new entry into the message table. If successful, responds to the user's request with a json String containing 
+     * the message information with a status of 200. If unsuccessful, responds with an empty String and a status of 400.
+     * @param ctx The Javalin Context object should contain the user's message information.
      */
     public void createMessage(Context ctx) {
         try {
@@ -108,10 +107,9 @@ public class SocialMediaController {
     }
 
     /*
-     * Queries the account table for the given account information.
-     * @param username
-     * @param password
-     * @return The account information for the account that was logged into.
+     * Retrieves all messages from the message table. If successful, responds to the user's request with a json String containing 
+     * the messages information with a status of 200. If unsuccessful, responds with an empty List.
+     * @param ctx The Javalin Context object. The contents are irrelevant for this method.
      */
     public void getAllMessages(Context ctx) {
             List<Message> messages = msgService.getAllMessages();
@@ -119,16 +117,16 @@ public class SocialMediaController {
     }
 
     /*
-     * Queries the account table for the given account information.
-     * @param username
-     * @param password
-     * @return The account information for the account that was logged into.
+     * The user's account_id is parsed from the Context object. Calls the msgService.getMessagesByUser() method to retrieve
+     * all messages for the given account_id. If successful, responds to the user's request with a json String containing 
+     * the messages information with a status of 200. If unsuccessful, responds with an empty String.
+     * @param ctx The Javalin Context object should contain an account_id.
      */
     public void getMessagesByUser(Context ctx) {
         try
         {
             ObjectMapper om = new ObjectMapper();
-            List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.pathParam("account_id"), Integer.class));//ctx does not contain expected type Integer
+            List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.pathParam("account_id"), Integer.class));
             ctx.json(messages);
         }
         catch(Exception e)
@@ -138,10 +136,10 @@ public class SocialMediaController {
     }
 
     /*
-     * Queries the account table for the given account information.
-     * @param username
-     * @param password
-     * @return The account information for the account that was logged into.
+     * The message_id is parsed from the Context object. Calls the msgService.getMessageByID() method to retrieve a specified 
+     * message from the message table. If successful, responds to the user's request with a json String containing 
+     * the message information with a status of 200. If unsuccessful, responds with an empty String.
+     * @param ctx The Javalin Context object should contain a message_id.
      */
     public void getMessageByID(Context ctx) {
         try {
@@ -154,22 +152,17 @@ public class SocialMediaController {
     }
 
     /*
-     * Queries the account table for the given account information.
-     * @param username
-     * @param password
-     * @return The account information for the account that was logged into.
+     * The message_id is parsed from the Context object. Calls the msgService.deleteMessage() method to remove an entry from 
+     * the message table. If successful, responds to the user's request with a json String containing the deleted message 
+     * information with a status of 200. If unsuccessful, responds with an empty String.
+     * @param ctxThe Javalin Context object should contain a message_id.
      */
     public void deleteMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.deleteMessage(
                 mapper.readValue(ctx.pathParam("message_id"), Integer.class));
-            /*
-            if(msg != null)
-                ctx.json(msg);
-            else
-                ctx.result("");
-             */
+
             ctx.json(msg);
 
         } catch (Exception e) {
@@ -178,17 +171,19 @@ public class SocialMediaController {
     }
 
     /*
-     * Queries the account table for the given account information.
-     * @param username
-     * @param password
-     * @return The account information for the account that was logged into.
+     * The message_id and message_text is parsed from the Context object. Calls the msgService.updateMessage() method to 
+     * update an entry in the message table. If successful, responds to the user's request with a json String containing the updated message 
+     * information with a status of 200. If unsuccessful, responds with an empty String and a status of 400.
+     * @param ctx The Javalin Context object should contain a message_id and message_text.
      */
     public void updateMessage(Context ctx) {
         try {
             ObjectMapper mapper = new ObjectMapper();
+            final int START = 18;
+            final int END = ctx.body().length() - 3;
+            String newText = ctx.body().substring(START, END);
             Message msg = msgService.updateMessage(
-                mapper.readValue(ctx.pathParam("message_id"), Integer.class), 
-                ctx.body());
+                mapper.readValue(ctx.pathParam("message_id"), Integer.class), newText);
 
             ctx.json(msg);
         } catch (Exception e) {
