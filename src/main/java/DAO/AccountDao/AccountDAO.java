@@ -15,8 +15,8 @@ public class AccountDAO implements AccountDAOInterface
 
     /*
      * Creates a new entry into the account table.
-     * @param username
-     * @param password
+     * @param username The new account's username.
+     * @param password The new account's password.
      * @return The account information for the account that was created.
      */
     @Override
@@ -47,9 +47,9 @@ public class AccountDAO implements AccountDAOInterface
 
     /*
      * Queries the account table for the given account information.
-     * @param username
-     * @param password
-     * @return The account information for the account that was logged into.
+     * @param username The new account's username.
+     * @param password The new account's password.
+     * @return The account information for the account that was retrieved.
      */
     @Override
     public Account login(String username, String password)

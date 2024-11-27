@@ -11,7 +11,8 @@ public class AccountService {
      */
     public AccountService()
     {
-        acctDAO = new AccountDAO();
+        if(acctDAO == null)
+            acctDAO = new AccountDAO();
     }
 
     /*

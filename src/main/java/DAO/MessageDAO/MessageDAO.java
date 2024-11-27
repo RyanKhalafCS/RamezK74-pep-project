@@ -14,7 +14,9 @@ import Util.ConnectionUtil;
 public class MessageDAO implements MessageDAOInterface
 {
     /*
-     * 
+     * Inserts the given message into the "message" table.
+     * If successful, returns the new message. If unsuccessful, returns null.
+     * @param msg A Message object to be inserted into the "message" table.
      */
     @Override
     public Message createMessage(Message msg){
@@ -45,7 +47,7 @@ public class MessageDAO implements MessageDAOInterface
 
     /*
      * Retrieves all entries from the "message" table.
-     * If successful, returns the new message. If unsuccessful, returns null.
+     * If successful, returns the new messages. If unsuccessful, returns null.
      */
     @Override
     public List<Message> getAllMessages()

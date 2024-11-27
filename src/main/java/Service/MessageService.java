@@ -8,15 +8,18 @@ public class MessageService {
     private MessageDAOInterface msgDAO;
 
     /*
-     * 
+     * Instantiates the msgDao object.
      */
     public MessageService()
     {
-        msgDAO = new MessageDAO();
+        if(msgDAO == null)
+            msgDAO = new MessageDAO();
     }
 
     /*
-     * 
+     * Inserts the given message into the "message" table.
+     * If successful, returns the new message. If unsuccessful, returns null.
+     * @param msg A Message object to be inserted into the "message" table.
      */
     public Message createMessage(Message msg)
     {
