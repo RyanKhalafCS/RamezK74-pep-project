@@ -30,11 +30,11 @@ public class SocialMediaController {
     /**
      * In order for the test cases to work, you will need to write the endpoints in the startAPI() method, as the test
      * suite must receive a Javalin object from this method.
+     * In the startAPI() method, we create the endpoints for the application and instantiate the service layer class objects.
      * @return a Javalin app object which defines the behavior of the Javalin controller.
      */
     public Javalin startAPI() {
         Javalin app = Javalin.create();
-        //app.post("localhost:8080/register", SocialMediaController.register);
         app.post("/register", this::register);
         app.post("/login", this::login);
         app.post("/messages", this::createMessage);
@@ -51,8 +51,11 @@ public class SocialMediaController {
     }
 
     /**
-     * This is an example handler for an example endpoint.
-     * @param ctx The Javalin Context object manages information about both the HTTP request and response.
+     * Calls the acctService.register method to register a user account in the account database, 
+     * given account information that is read from a Context object. If successful, responds to 
+     * the user's request with a json String containing the account information with a status of 200. 
+     * If unsuccessful, responds with an empty String and a response of 400.
+     * @param ctx The Javalin Context object should contain the user's account information.
      */
     public void register(Context ctx) {
         try
@@ -70,9 +73,11 @@ public class SocialMediaController {
         }
     }
 
-    /**
-     * This is an example handler for an example endpoint.
-     * @param context The Javalin Context object manages information about both the HTTP request and response.
+    /*
+     * Queries the account table for the given account information.
+     * @param ctx The Javalin Context object will be used to supply the account username and password.
+     * 
+     * @return The account information for the account that was logged into.
      */
     public void login(Context ctx) {
         try {
@@ -86,7 +91,10 @@ public class SocialMediaController {
     }
 
     /*
-     * 
+     * Queries the account table for the given account information.
+     * @param username
+     * @param password
+     * @return The account information for the account that was logged into.
      */
     public void createMessage(Context ctx) {
         try {
@@ -100,7 +108,10 @@ public class SocialMediaController {
     }
 
     /*
-     * 
+     * Queries the account table for the given account information.
+     * @param username
+     * @param password
+     * @return The account information for the account that was logged into.
      */
     public void getAllMessages(Context ctx) {
             List<Message> messages = msgService.getAllMessages();
@@ -108,7 +119,10 @@ public class SocialMediaController {
     }
 
     /*
-     * 
+     * Queries the account table for the given account information.
+     * @param username
+     * @param password
+     * @return The account information for the account that was logged into.
      */
     public void getMessagesByUser(Context ctx) {
         try
@@ -124,7 +138,10 @@ public class SocialMediaController {
     }
 
     /*
-     * 
+     * Queries the account table for the given account information.
+     * @param username
+     * @param password
+     * @return The account information for the account that was logged into.
      */
     public void getMessageByID(Context ctx) {
         try {
@@ -137,7 +154,10 @@ public class SocialMediaController {
     }
 
     /*
-     * 
+     * Queries the account table for the given account information.
+     * @param username
+     * @param password
+     * @return The account information for the account that was logged into.
      */
     public void deleteMessage(Context ctx) {
         try {
@@ -158,7 +178,10 @@ public class SocialMediaController {
     }
 
     /*
-     * FIX: update should also update the message.time_posted_epoch, posted_by account too maybe.
+     * Queries the account table for the given account information.
+     * @param username
+     * @param password
+     * @return The account information for the account that was logged into.
      */
     public void updateMessage(Context ctx) {
         try {
