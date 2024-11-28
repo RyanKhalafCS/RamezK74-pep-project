@@ -7,7 +7,7 @@ public class AccountService {
     private AccountDAOInterface acctDAO;
 
     /*
-     * 
+     * Instantiate the acctDAO object.
      */
     public AccountService()
     {
@@ -16,7 +16,9 @@ public class AccountService {
     }
 
     /*
-     * 
+     * Validate input, then call and return the acctDAO.register() method.
+     * @param acct The acct data to be registered in the "account" table.
+     * @return The account info for the entry that was created in the "account" table.
      */
     public Account register(Account acct)
     {
@@ -29,7 +31,9 @@ public class AccountService {
     }
 
     /*
-     * 
+     * Call and return the acctDAO.login() method.
+     * @param acct The acct data to be compared to entries in the "account" table.
+     * @return The account info for the entry that matched the given data in the "account" table.
      */
     public Account login(Account acct)
     {
