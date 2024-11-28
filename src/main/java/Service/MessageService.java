@@ -1,11 +1,12 @@
 package Service;
 
 import java.util.List;
-import DAO.MessageDAO.*;
+
+import DAO.MessageDAO;
 import Model.Message;
 
-public class MessageService {
-    private MessageDAOInterface msgDAO;
+public final class MessageService {
+    private MessageDAO msgDAO;
 
     /*
      * Instantiates the msgDao object.

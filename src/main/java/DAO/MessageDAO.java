@@ -1,4 +1,4 @@
-package DAO.MessageDAO;
+package DAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,18 +7,16 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-
 import Model.Message;
 import Util.ConnectionUtil;
-//FIX RETURNS. FIX COMMENTS
-public class MessageDAO implements MessageDAOInterface
+
+public final class MessageDAO
 {
     /*
      * Inserts the given message into the "message" table.
      * If successful, returns the new message. If unsuccessful, returns null.
      * @param msg A Message object to be inserted into the "message" table.
      */
-    @Override
     public Message createMessage(Message msg){
         try
         {
@@ -48,7 +46,6 @@ public class MessageDAO implements MessageDAOInterface
      * Retrieves all entries from the "message" table.
      * If successful, returns the new messages. If unsuccessful, returns null.
      */
-    @Override
     public List<Message> getAllMessages()
     {
         try
@@ -56,7 +53,7 @@ public class MessageDAO implements MessageDAOInterface
             Connection connection = ConnectionUtil.getConnection();
             String sql = "SELECT * FROM message";
             PreparedStatement prepStatement = connection.prepareStatement(sql);
-            
+
             ResultSet results = prepStatement.executeQuery();
             List<Message> messages = new ArrayList<>();
             while(results.next())
@@ -82,7 +79,6 @@ public class MessageDAO implements MessageDAOInterface
      * If successful, returns the new messages. If unsuccessful, returns null.
      * @param acctID An int indicating which user's messages to retrieve.
      */
-    @Override
     public List<Message> getMessagesByUser(int acctID)
     {
         try
@@ -117,7 +113,6 @@ public class MessageDAO implements MessageDAOInterface
      * If successful, returns the message. If unsuccessful, returns null.
      * @param msgID An int indicating which message to retrieve.
      */
-    @Override
     public Message getMessageByID(int msgID)
     {
         try
@@ -151,7 +146,6 @@ public class MessageDAO implements MessageDAOInterface
      * message. If unsuccessful, returns null.
      * @param msgID An int indicating which message to delete.
      */
-    @Override
     public Message deleteMessage(int msgID){
         try
         {
@@ -178,7 +172,6 @@ public class MessageDAO implements MessageDAOInterface
      * @param msgID An int indicating which message to update.
      * @param text  A String containing the new text to replace the message_text value of the given message.
      */
-    @Override
     public Message updateMessage(int msgID, String text){
         try
         {

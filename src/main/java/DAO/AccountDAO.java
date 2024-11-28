@@ -1,15 +1,14 @@
-package DAO.AccountDao;
+package DAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-
 import Model.Account;
 import Util.ConnectionUtil;
 
-public class AccountDAO implements AccountDAOInterface
+public final class AccountDAO
 {
 
     /*
@@ -18,7 +17,6 @@ public class AccountDAO implements AccountDAOInterface
      * @param password The new account's password.
      * @return The account information for the account that was created.
      */
-    @Override
     public Account register(String username, String password)
     {
         try {
@@ -51,7 +49,6 @@ public class AccountDAO implements AccountDAOInterface
      * @param password The new account's password.
      * @return The account information for the account that was retrieved.
      */
-    @Override
     public Account login(String username, String password)
     {
         try {
