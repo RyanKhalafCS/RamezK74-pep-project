@@ -23,7 +23,6 @@ import io.javalin.http.Handler;
  * refer to prior mini-project labs and lecture materials for guidance on how a controller may be built.
  */
 public class SocialMediaController {
-
     private static AccountService acctService;
     private static MessageService msgService;
 
@@ -58,13 +57,12 @@ public class SocialMediaController {
      * @param ctx The Javalin Context object should contain the user's account information.
      */
     public void register(Context ctx) {
-        try
-        {
+        try {
             ObjectMapper mapper = new ObjectMapper();
             Account newUser = acctService.register(mapper.readValue(ctx.body(), Account.class));
             ctx.json(newUser);
         }
-        catch(Exception e)//(JsonProcessingException j)
+        catch(Exception e)//(JsonProcessingException j) dont think we need to check specific exceptions for this project.
         {
             ctx.status(400);
             ctx.result("");
@@ -123,14 +121,12 @@ public class SocialMediaController {
      * @param ctx The Javalin Context object should contain an account_id.
      */
     public void getMessagesByUser(Context ctx) {
-        try
-        {
+        try {
             ObjectMapper om = new ObjectMapper();
             List<Message> messages = msgService.getMessagesByUser(om.readValue(ctx.pathParam("account_id"), Integer.class));
             ctx.json(messages);
         }
-        catch(Exception e)
-        {
+        catch(Exception e) {
             ctx.result("");
         }
     }
@@ -162,9 +158,7 @@ public class SocialMediaController {
             ObjectMapper mapper = new ObjectMapper();
             Message msg = msgService.deleteMessage(
                 mapper.readValue(ctx.pathParam("message_id"), Integer.class));
-
             ctx.json(msg);
-
         } catch (Exception e) {
             ctx.result("");
         }
@@ -184,7 +178,6 @@ public class SocialMediaController {
             String newText = ctx.body().substring(START, END);
             Message msg = msgService.updateMessage(
                 mapper.readValue(ctx.pathParam("message_id"), Integer.class), newText);
-
             ctx.json(msg);
         } catch (Exception e) {
             ctx.status(400);

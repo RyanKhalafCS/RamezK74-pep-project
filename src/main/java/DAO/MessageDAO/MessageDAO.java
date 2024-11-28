@@ -38,7 +38,6 @@ public class MessageDAO implements MessageDAOInterface
                 int generatedMsgID = (int) pkeyResultSet.getInt(1);
                 return new Message(generatedMsgID, msg.getPosted_by(), msg.getMessage_text(), msg.getTime_posted_epoch());
             }
-            throw new SQLException();//FIX
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
@@ -57,6 +56,7 @@ public class MessageDAO implements MessageDAOInterface
             Connection connection = ConnectionUtil.getConnection();
             String sql = "SELECT * FROM message";
             PreparedStatement prepStatement = connection.prepareStatement(sql);
+            
             ResultSet results = prepStatement.executeQuery();
             List<Message> messages = new ArrayList<>();
             while(results.next())
@@ -91,6 +91,7 @@ public class MessageDAO implements MessageDAOInterface
             String sql = "SELECT * FROM message WHERE posted_by = ?";
             PreparedStatement prepStatement = connection.prepareStatement(sql);
             prepStatement.setInt(1, acctID);
+
             ResultSet results = prepStatement.executeQuery();
             List<Message> messages = new ArrayList<>();
             while(results.next())
@@ -125,6 +126,7 @@ public class MessageDAO implements MessageDAOInterface
             String sql = "SELECT * FROM message WHERE message_id = ?";
             PreparedStatement prepStatement = connection.prepareStatement(sql);
             prepStatement.setInt(1, msgID);
+
             ResultSet results = prepStatement.executeQuery();
             Message msg = null;
             if(results.next())
@@ -135,7 +137,7 @@ public class MessageDAO implements MessageDAOInterface
                     results.getString("message_text"),
                     results.getLong("time_posted_epoch"));
             }
-            return msg;//replace with null and move this return to the if block? Check other implementations.
+            return msg;
         }
         catch(SQLException e)
         {
@@ -157,8 +159,8 @@ public class MessageDAO implements MessageDAOInterface
             String sql = "DELETE FROM message WHERE message_id = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, msgID);
-//FIX BELOW
             Message deletedMsg = getMessageByID(msgID);
+
             int checkDelete = preparedStatement.executeUpdate();
             if(checkDelete == 0)
                 throw new SQLException();
@@ -183,15 +185,14 @@ public class MessageDAO implements MessageDAOInterface
             Connection connection = ConnectionUtil.getConnection();
             String sql = "UPDATE message SET message_text = ? WHERE message_id = ?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-            preparedStatement.setString(1, text);
+            preparedStatement.setString(1, text);//dangerous?
             preparedStatement.setInt(2, msgID);
+
             int checkInsert = preparedStatement.executeUpdate();
-
-            //FIX BELOW
             if(checkInsert == 0)
-                throw new SQLException();//resource persistence error?
+                throw new SQLException();//resource persistence error
 
-            return getMessageByID(msgID);//better way?
+            return getMessageByID(msgID);
         }catch(SQLException e){
             System.out.println(e.getMessage());
         }
