@@ -36,7 +36,9 @@ public final class MessageDAO
                 int generatedMsgID = (int) pkeyResultSet.getInt(1);
                 return new Message(generatedMsgID, msg.getPosted_by(), msg.getMessage_text(), msg.getTime_posted_epoch());
             }
-        }catch(SQLException e){
+        }catch(SQLException s){
+            System.out.println(s.getMessage());
+        }catch(Exception e){
             System.out.println(e.getMessage());
         }
         return null;
@@ -186,7 +188,9 @@ public final class MessageDAO
                 throw new SQLException();//resource persistence error
 
             return getMessageByID(msgID);
-        }catch(SQLException e){
+        }catch(SQLException s){
+            System.out.println(s.getMessage());
+        }catch(Exception e){
             System.out.println(e.getMessage());
         }
         return null;
